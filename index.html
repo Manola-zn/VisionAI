@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionAI</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  
+  <!-- JS -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Vision AI</h1>
+
+    <!-- Upload file -->
+    <input type="file" accept="image/*" id="imageUpload">
+
+    <!-- Webcam buttons -->
+    <button id="startWebcam"><i class="fa-solid fa-video"></i> Start Webcam</button>
+    <button id="stopWebcam" style="display:none;"><i class="fa-solid fa-stop"></i> Stop Webcam</button>
+    
+    <!-- Webcam live and preview image -->
+    <video id="webcam" autoplay playsinline style="display:none;"></video>
+    <img id="preview" src="" alt="Image preview" style="display:none;">
+
+    <div id="resultsContainer">
+      <!-- Predictions will appear here -->
+    </div>
+
+    <!-- Loader Overlay -->
+    <div id="loader">
+      <i class="fa-solid fa-circle-notch fa-spin fa-3x"></i>
+      <p id="loaderText">Loading AI model...</p>
+    </div>
+  </div>
+</body>
+</html>
